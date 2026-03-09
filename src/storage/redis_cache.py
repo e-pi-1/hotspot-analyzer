@@ -7,8 +7,11 @@ import json
 from datetime import datetime, timedelta
 from loguru import logger
 import sys
+import os
 
-sys.path.append(".")
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT_DIR)
+
 from config.settings import settings
 
 
@@ -22,10 +25,7 @@ class RedisCache:
     def connect(self):
         """连接 Redis"""
         try:
-            self.client = redis.from_url(
-                self.redis_url,
-                decode_responses=True
-            )
+            self.client = redis.from_url(self.redis_url, decode_responses=True)
             self.client.ping()
             logger.info(f"Redis 连接成功：{self.redis_url}")
         except Exception as e:
@@ -33,7 +33,7 @@ class RedisCache:
             raise
     
     def set_hotspot_score(self, field: str, url: str, score: float, expire_hours: int = 24):
-        """设置热点分数（使用 Sorted Set）"""
+        """设置热点分数"""
         try:
             key = f"hotspot:{field}"
             self.client.zadd(key, {url: score})
@@ -41,14 +41,8 @@ class RedisCache:
         except Exception as e:
             logger.error(f"设置热点分数失败：{e}")
     
-    def get_hotspot_ranking(
-        self,
-        field: str,
-        start: int = 0,
-        end: int = 9,
-        with_scores: bool = True
-    ) -> List:
-        """获取热点排行（分数从高到低）"""
+    def get_hotspot_ranking(self, field: str, start: int = 0, end: int = 9, with_scores: bool = True) -> List:
+        """获取热点排行"""
         try:
             key = f"hotspot:{field}"
             if with_scores:
@@ -63,11 +57,7 @@ class RedisCache:
         """缓存文章数据"""
         try:
             key = f"article:{url}"
-            self.client.setex(
-                key,
-                timedelta(hours=expire_hours),
-                json.dumps(data, default=str)
-            )
+            self.client.setex(key, timedelta(hours=expire_hours), json.dumps(data, default=str))
         except Exception as e:
             logger.error(f"缓存文章失败：{e}")
     
@@ -96,11 +86,7 @@ class RedisCache:
             date = date or datetime.now().strftime('%Y-%m-%d')
             key = f"stats:collect:{field}:{date}"
             count = self.client.get(key)
-            return {
-                "field": field,
-                "date": date,
-                "count": int(count) if count else 0,
-            }
+            return {"field": field, "date": date, "count": int(count) if count else 0}
         except Exception as e:
             logger.error(f"获取统计失败：{e}")
             return {"field": field, "date": date, "count": 0}
