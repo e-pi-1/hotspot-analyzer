@@ -8,7 +8,7 @@ import sys
 
 sys.path.append(".")
 from config.settings import settings
-from collectors import MilitaryCollector, FinanceCollector, AITechCollector
+from collectors import MilitaryCollector, FinanceCollector, AITechCollector, GeneralCollector
 from analyzers import HotspotAnalyzer
 from storage import MongoDBStorage, RedisCache
 from pusher import FeishuPusher
@@ -71,6 +71,7 @@ class Scheduler:
                 MilitaryCollector(),
                 FinanceCollector(),
                 AITechCollector(),
+                GeneralCollector(),
             ]
             
             for collector in collectors:

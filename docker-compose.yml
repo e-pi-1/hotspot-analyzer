@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: hotspot-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=hotspot_analyzer
+    networks:
+      - hotspot-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: hotspot-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - hotspot-network
+
+  analyzer:
+    build: .
+    container_name: hotspot-analyzer
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+      - redis
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017
+      - REDIS_URL=redis://redis:6379/0
+      - LOG_LEVEL=INFO
+    networks:
+      - hotspot-network
+
+volumes:
+  mongodb_data:
+  redis_data:
+
+networks:
+  hotspot-network:
+    driver: bridge

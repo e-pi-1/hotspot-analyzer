@@ -1,0 +1,76 @@
+{
+  "military": [
+    {
+      "name": "参考消息军事",
+      "url": "https://www.cankaoxiaoxi.com/military/rss.xml",
+      "type": "rss",
+      "enabled": true
+    },
+    {
+      "name": "新浪军事",
+      "url": "https://news.sina.com.cn/m/",
+      "type": "html",
+      "enabled": true
+    },
+    {
+      "name": "国防部发布",
+      "url": "http://www.mod.gov.cn/",
+      "type": "html",
+      "enabled": true
+    }
+  ],
+  "finance": [
+    {
+      "name": "新浪财经",
+      "url": "https://finance.sina.com.cn/rss/finance.xml",
+      "type": "rss",
+      "enabled": true
+    },
+    {
+      "name": "东方财富",
+      "url": "https://www.eastmoney.com/",
+      "type": "html",
+      "enabled": true
+    },
+    {
+      "name": "央行官网",
+      "url": "http://www.pbc.gov.cn/",
+      "type": "html",
+      "enabled": true
+    }
+  ],
+  "ai": [
+    {
+      "name": "arXiv CS.AI",
+      "url": "http://export.arxiv.org/rss/cs.AI",
+      "type": "rss",
+      "enabled": true
+    },
+    {
+      "name": "HuggingFace Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "type": "rss",
+      "enabled": true
+    },
+    {
+      "name": "GitHub Trending AI",
+      "url": "https://github.com/trending?since=daily",
+      "type": "html",
+      "enabled": true
+    }
+  ],
+  "general": [
+    {
+      "name": "知乎热榜",
+      "url": "https://www.zhihu.com/hot",
+      "type": "html",
+      "enabled": true
+    },
+    {
+      "name": "微博热搜",
+      "url": "https://s.weibo.com/top/summary",
+      "type": "html",
+      "enabled": true
+    }
+  ]
+}
