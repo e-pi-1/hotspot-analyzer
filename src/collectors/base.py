@@ -47,13 +47,13 @@ class ArticleData:
             "url": self.url,
             "source": self.source,
             "field": self.field,
-            "publish_time": self.publish_time,
+            "publish_time": self.publish_time.isoformat() if self.publish_time else None,
             "content": self.content,
             "read_count": self.read_count,
             "comment_count": self.comment_count,
             "share_count": self.share_count,
             "extra": self.extra,
-            "collected_at": self.collected_at,
+            "collected_at": self.collected_at.isoformat(),
         }
     
     def __repr__(self):

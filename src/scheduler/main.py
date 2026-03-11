@@ -5,13 +5,17 @@ from apscheduler.schedulers.blocking import BlockingScheduler
 from apscheduler.triggers.cron import CronTrigger
 from loguru import logger
 import sys
+import os
 
-sys.path.append(".")
+# 添加项目根目录到路径
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT_DIR)
+
 from config.settings import settings
-from collectors import MilitaryCollector, FinanceCollector, AITechCollector, GeneralCollector
-from analyzers import HotspotAnalyzer
-from storage import MongoDBStorage, RedisCache
-from pusher import FeishuPusher
+from src.collectors import MilitaryCollector, FinanceCollector, AITechCollector, GeneralCollector
+from src.analyzers import HotspotAnalyzer
+from src.storage import MongoDBStorage, RedisCache
+from src.pusher import FeishuPusher
 
 
 class Scheduler:

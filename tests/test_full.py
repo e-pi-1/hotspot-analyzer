@@ -9,7 +9,7 @@ from datetime import datetime
 # 添加项目根目录到路径
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-from src.collectors import MilitaryCollector, FinanceCollector, AITechCollector
+from src.collectors import MilitaryCollector, FinanceCollector, AITechCollector, GeneralCollector
 from src.analyzers import HotspotAnalyzer, KeywordExtractor
 from src.storage import MongoDBStorage, RedisCache
 from src.pusher import FeishuPusher
@@ -25,6 +25,7 @@ async def test_collectors():
         MilitaryCollector(),
         FinanceCollector(),
         AITechCollector(),
+        GeneralCollector(),
     ]
     
     all_articles = []
@@ -32,7 +33,7 @@ async def test_collectors():
     for collector in collectors:
         print(f"\n🔍 测试 {collector.name}...")
         try:
-            articles = await collector.collect(limit=10)
+            articles = await collector.collect(limit=5)
             print(f"   ✅ 采集成功：{len(articles)} 篇文章")
             
             if articles:

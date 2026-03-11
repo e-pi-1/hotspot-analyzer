@@ -30,8 +30,8 @@ class Settings(BaseSettings):
     MAX_ARTICLES_PER_RUN: int = 100
     USER_AGENT: str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
     
-    # 热点领域配置
-    HOTSPOT_FIELDS: List[str] = ["military", "finance", "ai", "general"]
+    # 热点领域配置 - 根据提供的数据源调整
+    HOTSPOT_FIELDS: List[str] = ["ai", "economy", "military", "chinese_media"]
     
     # 热度计算权重
     WEIGHT_READ: float = 0.3
@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     # 日志配置
     LOG_LEVEL: str = "INFO"
     LOG_FILE: str = "data/hotspot.log"
+    
+    # API 配置
+    API_HOST: str = "0.0.0.0"
+    API_PORT: int = 8000
     
     class Config:
         env_file = ".env"

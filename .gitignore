@@ -1,12 +1,18 @@
+# 环境配置文件
+.env
+
+# 数据和日志
+data/
+logs/
+hotspot.log
+
 # Python
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
+*.pyc
+*.pyo
+*.pyd
 .Python
 env/
-venv/
-ENV/
 build/
 develop-eggs/
 dist/
@@ -18,34 +24,24 @@ lib64/
 parts/
 sdist/
 var/
-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
 
-# 配置文件
-.env
-.env.local
-*.secret
-
 # IDE
-.idea/
 .vscode/
+.idea/
 *.swp
 *.swo
-*~
 
-# 日志
-*.log
-logs/
-data/*.log
-
-# 测试
-.pytest_cache/
+# 测试相关
 .coverage
 htmlcov/
-.tox/
+.pytest_cache/
 
-# 系统文件
+# Docker
+.dockerignore
+
+# 其他
 .DS_Store
 Thumbs.db

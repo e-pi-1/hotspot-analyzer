@@ -1,0 +1,24 @@
+[run]
+source = src
+omit = 
+    */__pycache__/*
+    */tests/*
+    */venv/*
+    */.venv/*
+
+[report]
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    if self.debug:
+    if settings.DEBUG
+    raise AssertionError
+    raise NotImplementedError
+    if 0:
+    if __name__ == .__main__.:
+
+precision = 2
+show_missing = True
+
+[html]
+directory = htmlcov

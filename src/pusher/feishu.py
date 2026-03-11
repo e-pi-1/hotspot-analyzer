@@ -7,6 +7,7 @@ from loguru import logger
 import requests
 import sys
 import os
+import json
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT_DIR)
@@ -20,7 +21,7 @@ class FeishuPusher:
     def __init__(self):
         self.app_id = settings.FEISHU_APP_ID
         self.app_secret = settings.FEISHU_APP_SECRET
-        self.chat_id = settings.FEISHU_CHAT_ID
+        self.receive_id = settings.FEISHU_CHAT_ID
         self.access_token = None
         self.token_expire_time = None
     
@@ -50,18 +51,22 @@ class FeishuPusher:
             logger.error(f"获取飞书令牌异常：{e}")
             raise
     
-    def send_text_message(self, content: str, chat_id: str = None):
+    def send_text_message(self, content: str, receive_id: str = None, receive_id_type: str = "chat_id"):
         """发送文本消息"""
-        chat_id = chat_id or self.chat_id
-        if not chat_id:
-            logger.warning("未配置飞书 Chat ID，跳过推送")
+        receive_id = receive_id or self.receive_id
+        if not receive_id:
+            logger.warning("未配置飞书接收ID，跳过推送")
             return False
         
         token = self.get_access_token()
         url = "https://open.feishu.cn/open-apis/im/v1/messages"
         headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-        payload = {"receive_id": chat_id, "msg_type": "text", "content": {"text": content}}
-        params = {"receive_id_type": "chat_id"}
+        payload = {
+            "receive_id": receive_id, 
+            "msg_type": "text", 
+            "content": json.dumps({"text": content})
+        }
+        params = {"receive_id_type": receive_id_type}
         
         try:
             response = requests.post(url, headers=headers, json=payload, params=params, timeout=10)
@@ -109,12 +114,16 @@ class FeishuPusher:
         lines.append("📊 详细报告：查看 Dashboard")
         
         content = "\n".join(lines)
-        return self.send_text_message(content)
+        # 检查接收ID类型（如果包含'ou_'则为open_id，否则为chat_id）
+        receive_id_type = "open_id" if self.receive_id.startswith("ou_") else "chat_id"
+        return self.send_text_message(content, receive_id_type=receive_id_type)
     
     def test_connection(self) -> bool:
         """测试连接"""
         try:
-            return self.send_text_message("👋 热点分析系统测试消息")
+            # 检查接收ID类型
+            receive_id_type = "open_id" if self.receive_id.startswith("ou_") else "chat_id"
+            return self.send_text_message("👋 热点分析系统测试消息", receive_id_type=receive_id_type)
         except Exception as e:
             logger.error(f"测试连接失败：{e}")
             return False
